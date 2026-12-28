@@ -75,6 +75,7 @@ config: xl2tpd lns parameter</property>
         <property name="visible">True</property>
         <property name="can_focus">False</property>
         <property name="label" translatable="yes">Type</property>
+        <property name="mnemonic_widget">auth_combo</property>
         <property name="xalign">1</property>
       </object>
       <packing>
@@ -179,6 +180,7 @@ config: auth-user-pass</property>
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                     <property name="label" translatable="yes">User name</property>
+                    <property name="mnemonic_widget">username_entry</property>
                     <property name="xalign">1</property>
                   </object>
                   <packing>
@@ -191,6 +193,7 @@ config: auth-user-pass</property>
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                     <property name="label" translatable="yes">Password</property>
+                    <property name="mnemonic_widget">password_entry</property>
                     <property name="xalign">1</property>
                   </object>
                   <packing>
@@ -203,6 +206,7 @@ config: auth-user-pass</property>
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                     <property name="label" translatable="yes">NT Domain</property>
+                    <property name="mnemonic_widget">domain_entry</property>
                     <property name="xalign">1</property>
                   </object>
                   <packing>
@@ -575,6 +579,7 @@ May be required to allow multiple L2TP clients behind same NAT.</property>
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
                 <property name="label" translatable="yes">Type</property>
+                <property name="mnemonic_widget">ipsec_auth_combo</property>
                 <property name="xalign">1</property>
               </object>
               <packing>
@@ -654,6 +659,7 @@ config: ipsec-psk</property>
                             <property name="visible">True</property>
                             <property name="can_focus">False</property>
                             <property name="label" translatable="yes">Pre-shared key</property>
+                            <property name="mnemonic_widget">ipsec_psk_entry</property>
                             <property name="xalign">1</property>
                           </object>
                           <packing>
@@ -1288,6 +1294,7 @@ config: ipsec-pfs &lt;no/yes&gt;</property>
                         <property name="visible">True</property>
                         <property name="can_focus">False</property>
                         <property name="label" translatable="yes">Allow the following authentication methods:</property>
+                        <property name="mnemonic_widget">ppp_auth_methods</property>
                         <property name="xalign">0</property>
                       </object>
                       <packing>
@@ -1682,6 +1689,7 @@ config: mrru</property>
                             <property name="visible">True</property>
                             <property name="can_focus">False</property>
                             <property name="label" translatable="yes">MTU</property>
+                            <property name="mnemonic_widget">ppp_mtu_spinbutton</property>
                             <property name="xalign">1</property>
                           </object>
                           <packing>
@@ -1725,6 +1733,7 @@ config: mrru</property>
                             <property name="visible">True</property>
                             <property name="can_focus">False</property>
                             <property name="label" translatable="yes">MRU</property>
+                            <property name="mnemonic_widget">ppp_mru_spinbutton</property>
                             <property name="xalign">1</property>
                           </object>
                           <packing>

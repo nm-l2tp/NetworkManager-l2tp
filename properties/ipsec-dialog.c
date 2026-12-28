@@ -604,6 +604,7 @@ ipsec_dialog_new(GHashTable *hash)
     gtk_widget_set_tooltip_text(widget, tooltip_text);
     remote_id_toggled_cb(GTK_CHECK_BUTTON(widget), builder);
     g_signal_connect(G_OBJECT(widget), "toggled", G_CALLBACK(remote_id_toggled_cb), builder);
+    set_labelled_by(builder, "ipsec_remote_id_entry", "remote_id_check");
 
     widget    = GTK_WIDGET(gtk_builder_get_object(builder, "ipsec_group_name_entry"));
     sensitive = FALSE;
@@ -619,6 +620,7 @@ ipsec_dialog_new(GHashTable *hash)
     gtk_widget_set_tooltip_text(widget, tooltip_text);
     group_name_toggled_cb(GTK_CHECK_BUTTON(widget), builder);
     g_signal_connect(G_OBJECT(widget), "toggled", G_CALLBACK(group_name_toggled_cb), builder);
+    set_labelled_by(builder, "ipsec_group_name_entry", "group_name_check");
 
     /* Phase 1 Algorithms: IKE */
     widget    = GTK_WIDGET(gtk_builder_get_object(builder, "ipsec_phase1_entry"));
@@ -635,6 +637,7 @@ ipsec_dialog_new(GHashTable *hash)
     gtk_widget_set_tooltip_text(widget, tooltip_text);
     phase1_toggled_cb(GTK_CHECK_BUTTON(widget), builder);
     g_signal_connect(G_OBJECT(widget), "toggled", G_CALLBACK(phase1_toggled_cb), builder);
+    set_labelled_by(builder, "ipsec_phase1_entry", "phase1_check");
 
     /* Phase 2 Algorithms: ESP */
     widget    = GTK_WIDGET(gtk_builder_get_object(builder, "ipsec_phase2_entry"));
@@ -651,6 +654,7 @@ ipsec_dialog_new(GHashTable *hash)
     gtk_widget_set_tooltip_text(widget, tooltip_text);
     phase2_toggled_cb(GTK_CHECK_BUTTON(widget), builder);
     g_signal_connect(G_OBJECT(widget), "toggled", G_CALLBACK(phase2_toggled_cb), builder);
+    set_labelled_by(builder, "ipsec_phase2_entry", "phase2_check");
 
     ipsec_daemon = check_ipsec_daemon(nm_find_ipsec());
 
@@ -685,6 +689,7 @@ ipsec_dialog_new(GHashTable *hash)
     g_object_set_data(G_OBJECT(widget), "ipsec-daemon", GINT_TO_POINTER(ipsec_daemon));
     lifetime1_toggled_cb(GTK_CHECK_BUTTON(widget), builder);
     g_signal_connect(G_OBJECT(widget), "toggled", G_CALLBACK(lifetime1_toggled_cb), builder);
+    set_labelled_by(builder, "ipsec_phase1_lifetime", "phase1_lifetime_check");
     widget = GTK_WIDGET(gtk_builder_get_object(builder, "phase1_lifetime_label"));
     gtk_widget_set_sensitive(widget, sensitive);
 
@@ -718,6 +723,7 @@ ipsec_dialog_new(GHashTable *hash)
     g_object_set_data(G_OBJECT(widget), "ipsec-daemon", GINT_TO_POINTER(ipsec_daemon));
     lifetime2_toggled_cb(GTK_CHECK_BUTTON(widget), builder);
     g_signal_connect(G_OBJECT(widget), "toggled", G_CALLBACK(lifetime2_toggled_cb), builder);
+    set_labelled_by(builder, "ipsec_phase2_lifetime", "phase2_lifetime_check");
     widget = GTK_WIDGET(gtk_builder_get_object(builder, "phase2_lifetime_label"));
     gtk_widget_set_sensitive(widget, sensitive);
 
