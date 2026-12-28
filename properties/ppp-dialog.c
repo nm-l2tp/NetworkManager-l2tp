@@ -9,6 +9,7 @@
 #include "nm-default.h"
 
 #include "nm-l2tp-editor.h"
+#include "auth-helpers.h"
 #include "ppp-dialog.h"
 
 #include <errno.h>
@@ -544,6 +545,7 @@ ppp_dialog_new(GHashTable *hash, const char *authtype, gboolean ipsec_enabled)
     widget = GTK_WIDGET(gtk_builder_get_object(builder, "ppp_usemultilink"));
     multilink_toggled_cb(widget, builder);
     g_signal_connect(G_OBJECT(widget), "toggled", G_CALLBACK(multilink_toggled_cb), builder);
+    set_labelled_by(builder, "ppp_mrru_spinbutton", "ppp_usemultilink");
     value = g_hash_table_lookup(hash, NM_L2TP_KEY_MRRU);
     if (value && *value) {
         long int tmp_int;

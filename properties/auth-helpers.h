@@ -14,4 +14,6 @@
 
 void show_password_cb(GtkCheckButton *checkbutton, GtkEntry *password_entry);
 
+void set_labelled_by(GtkBuilder *builder, const char *widget_name, const char *label_name);
+
 #endif /* _AUTH_HELPERS_H_ */
